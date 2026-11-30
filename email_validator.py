@@ -1,19 +1,12 @@
 def validate_email(email):
-if email.count("@") != 1:
+if email.count("@") != 1 or " " in email:
 return False
-
-if " " in email:
-    return False
 
 name, domain = email.split("@")
 
-if not name or not domain:
-    return False
-
-if "." not in domain:
-    return False
-
-if domain.startswith(".") or domain.endswith("."):
-    return False
-
-return True
+return bool(
+    name and domain
+    and "." in domain
+    and not domain.startswith(".")
+    and not domain.endswith(".")
+)
